@@ -1,0 +1,103 @@
+{
+  "name": "futureoratory-desktop",
+  "productName": "未来演说",
+  "version": "1.0.0",
+  "description": "Future Oratory (futureoratory.cn) Desktop Client",
+  "author": {
+    "name": "Future Oratory",
+    "email": "service@futureoratory.cn"
+  },
+  "homepage": "https://futureoratory.cn",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:mac": "electron-builder --mac dmg --arm64 && electron-builder --mac dmg --x64",
+    "dist:win": "electron-builder --win nsis --x64",
+    "dist:linux": "electron-builder --linux AppImage deb --x64 && electron-builder --linux AppImage deb --arm64",
+    "dist:all": "electron-builder --mac dmg --win nsis --linux AppImage deb"
+  },
+  "devDependencies": {
+    "electron": "31.7.7",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.futureoratory.desktop",
+    "productName": "未来演说",
+    "copyright": "Copyright © 2026 Paideia Labs · Future Oratory",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json"
+    ],
+    "afterSign": "afterSign.js",
+    "mac": {
+      "category": "public.app-category.education",
+      "icon": "icon.icns",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "Future Oratory uses your microphone strictly locally for speaking practice playback and acoustic feedback. Recordings never leave your device."
+      },
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "darkModeSupport": true,
+      "identity": "-",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false
+    },
+    "win": {
+      "icon": "icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "未来演说",
+      "artifactName": "未来演说-${version}-Windows-${arch}.${ext}"
+    },
+    "linux": {
+      "icon": "icon.png",
+      "category": "Education",
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "artifactName": "future-oratory-${version}-Linux-${arch}.${ext}"
+    },
+    "dmg": {
+      "title": "未来演说",
+      "artifactName": "未来演说-${version}-macOS-${arch}.${ext}",
+      "contents": [
+        {
+          "x": 140,
+          "y": 200
+        },
+        {
+          "x": 400,
+          "y": 200,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    }
+  }
+}
